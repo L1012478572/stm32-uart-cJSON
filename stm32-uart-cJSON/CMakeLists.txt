@@ -45,11 +45,24 @@ target_link_directories(${CMAKE_PROJECT_NAME} PRIVATE
 # Add sources to executable
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user sources here
+
+    # cJSON
+    ${CMAKE_CURRENT_SOURCE_DIR}/../cJSON/cJSON.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/../cJSON/cJSON_Utils.c
+
+    # uart_cJSON_task
+    ${CMAKE_CURRENT_SOURCE_DIR}/uart_cJSON_task/uart_cJSON_task.c
 )
 
 # Add include paths
 target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user defined include paths
+
+    # cJSON
+    ${CMAKE_CURRENT_SOURCE_DIR}/../cJSON
+
+    # uart_cJSON_task
+    ${CMAKE_CURRENT_SOURCE_DIR}/uart_cJSON_task
 )
 
 # Add project symbols (macros)
