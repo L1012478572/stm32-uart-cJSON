@@ -163,24 +163,19 @@ void SystemClock_Config(void)
 }
 
 /* USER CODE BEGIN 4 */
-// /**
-//  * @brief 串口空闲中断回调函数
-//  * @param huart UART句柄
-//  * @param Size 接收到的数据大小
-//  * @return 无
-//  * @note 在串口空闲中断中调用
-//  */
-// void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t Size)
-// {
-//   if (huart->Instance == USART1)
-//   {
-//     // 判断是否是空闲中断
-//     if (__HAL_UART_GET_FLAG(huart, UART_FLAG_IDLE) != RESET)
-//     {
-//       uart_cJSON_task_idle_callback();
-//     }
-//   }
-// }
+/**
+ * @brief 串口发送完成回调函数
+ * @param huart UART句柄
+ * @return 无
+ * @note 在串口发送完成时调用
+ */
+void HAL_UART_TxCpltCallback(UART_HandleTypeDef *huart)
+{
+  if (huart->Instance == USART1)
+  {
+    uart_cJSON_task_dma_send_callback();
+  }
+}
 
 /**
  * @brief 串口DMA接收中断回调函数

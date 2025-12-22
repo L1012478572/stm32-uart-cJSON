@@ -18,7 +18,7 @@
     },
     {
       "name": "jlink-gdbserver",
-      "version": "8.80.0+st.1"
+      "version": "8.38.0+st.1"
     }
   ]
 }

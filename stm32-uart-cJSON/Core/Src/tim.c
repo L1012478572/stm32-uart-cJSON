@@ -49,7 +49,7 @@ void MX_TIM17_Init(void)
     Error_Handler();
   }
   /* USER CODE BEGIN TIM17_Init 2 */
-
+  HAL_TIM_Base_Start_IT(&htim17);
   /* USER CODE END TIM17_Init 2 */
 
 }

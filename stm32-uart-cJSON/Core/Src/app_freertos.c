@@ -134,6 +134,7 @@ void StartJsonTask(void const * argument)
   /* Infinite loop */
   for(;;)
   {
+    uart_cJSON_task_loop();
     osDelay(1);
   }
   /* USER CODE END StartJsonTask */
